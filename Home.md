@@ -2,15 +2,15 @@
 
 I concetti imparati dallo sviluppo del programma sono i seguenti:
 
- - Cosa e' un Thread
- - Creazione e dichiarazione di un Thread
- - Uso di thread.start()
- - Uso di thread.join()
- - Uso di thread.interrupt()
- - Interrompere temporaneamente thread usando TimeUnit.MILLISECONDS.sleep();
- - Generazione numeri random
- - Concetto di variabile statica
- - Utilizzo della notazione @Override
+ - Cosa e' un Thread,
+ - Creazione e dichiarazione di un Thread,
+ - Uso di thread.start(),
+ - Uso di thread.join(),
+ - Uso di thread.interrupt(),
+ - Interrompere temporaneamente thread usando TimeUnit.MILLISECONDS.sleep(),
+ - Generazione numeri random,
+ - Concetto di variabile statica,
+ - Utilizzo della notazione @Override.
  
 # Cosa e' un Thread
 
@@ -18,7 +18,7 @@ Un **Thread** è una suddivisione di un programma in uno o più sottoparti in mo
 Un sistema in grado di eseguire Thread viene chiamato **sistema multi-threading**.
 
 Sono molto utili quando c'è la necessità di dover eseguire **più operazioni contemporaneamente**
-come ad esempio quando c'e' la necessita' gestire l'interfaccia grafica di un programma mentre si esegue una ricerca di un valore dato in input.
+come ad esempio quando c'è la necessita' gestire l'interfaccia grafica di un programma mentre si esegue una ricerca di un valore dato in input.
 
 Infatti se non si utilizzassero i thread il thread principale, che prima si occupava della finestra del programma, effettuerebbe la ricerca dell'input non rispondendo ad esempio al clic su un bottone dell'interfaccia in quanto gia' occupato.
 
@@ -52,7 +52,7 @@ In caso si costruisse una classe con questo tipo di costruttore:
 
           }
 
-In questo caso la dichiarazione del thread dovra' contenere anche i parametri da passare al costruttore della classe che implementa **Runnable**
+In questo caso la dichiarazione del thread dovrà contenere anche i parametri da passare al costruttore della classe che implementa **Runnable**
 
 Usando questo esempio la dichiarazione di un thread con questa classe sarebbe: 
 
@@ -89,12 +89,12 @@ Infatti nell'esempio bisogna aggiungerlo:
 
  Per fare in modo che all'invocazione di start() il thread faccia qualcosa basta inserire il codice all'interno di **run()**.
 
-Dal momento dell'avvio il thread sara' completamente indipendente dal thread principale (il programma all'avvio) e **smettera' di esistere** o **quando avra' finito cio'** che deve fare o in casi particolari di **interruzione voluta**.
+Dal momento dell'avvio il thread sara' completamente indipendente dal thread principale (il programma all'avvio) e **smetterà di esistere** o **quando avrà finito ciò** che deve fare o in casi particolari di **interruzione voluta**.
 
 # Uso di thread.join()
 
 Dal momento dall'avvio di un thread, il thread principale ovvero il programma continua la sua esecuzione.
-Quindi se dopo la chiamata allo start() dei vari thread c'e' del codice verra' eseguito.
+Quindi se dopo la chiamata allo start() dei vari thread c'e' del codice verrà eseguito.
 
 Ma se volessimo aspettare che un particolare thread o magari tutti i thread finiscano prima di continuare con l'esecuzione del thread principale o di un thread in generale?
 
@@ -182,7 +182,7 @@ Esempio:
                 Prova1.join(); //ferma l'esecuzione del programma e continua quando Prova1 ha finito o viene interrotto    
                 }
                 catch (InterruptedException ex) {
-              System.out.println("Thread Interrotto!"); //se il thread da cui si e' invocata la proc join viene interrotto 
+              System.out.println("Thread Interrotto!"); //se il thread da cui si e' invocata la procedura join viene interrotto 
             viene scritto
              }       
 
@@ -198,7 +198,7 @@ Esempio:
                   
               }
 
-              @Override //verra' spiegato dopo
+              @Override //verrà spiegato dopo
               public run()
               {
                System.out.println("Esecuzione Thread!"); //codice di prova
@@ -215,9 +215,9 @@ L'eccezione InterruptedException viene invocata quando il thread da cui viene in
 
 Infatti,**se e' possibile** cerca di fermare prematuramente il thread da cui viene invocato.
 
-In verita' non interrompe immediatamente il thread in quanto farlo non e' sicuro e porterebbe piu' svantaggi che vantaggi
+In verità non interrompe immediatamente il thread in quanto farlo non e' sicuro e porterebbe piu' svantaggi che vantaggi
 
-Bensi' attiva un flag (una variabile booleana) all'interno del thread in modo da far capire che il thread dovrebbe essere interrotto.
+Bensì attiva un flag (una variabile booleana) all'interno del thread in modo da far capire che il thread dovrebbe essere interrotto.
 Quindi solo in casi possibili all'attivazione del flag il thread viene realmente interrotto. per fare in modo che l'interruzione sia possibile bisogna scrivere del codice in modo da controllare il flag e indirizzare il thread in una corretta interruzione.
 
 Esempi di codice per interrompere un thread:
@@ -232,7 +232,7 @@ Esempi di codice per interrompere un thread:
            
          } catch (InterruptedException e) { //viene catturata l'eccezione
              System.out.println("Thread Terminato");
-             return //il thread ritorna cioe' si interrompe
+             return //il thread ritorna cioè si interrompe
          }        
    
  - Controllo nel run():
@@ -243,7 +243,7 @@ Esempi di codice per interrompere un thread:
                      //si esegue un controllo per cui si esegue il codice solo se il flag di interrupted() non e' attivo
                                                                      
                      }//se il codice viene eseguito solo quando non e' interrotto, se lo diventa esce dal ciclo
-              }//uscito dal ciclo, se non e' presente ulteriore codice uscira' dal run e si chiudera' il thread
+              }//uscito dal ciclo, se non e' presente ulteriore codice uscirà dal run e si chiuderà il thread
     
      
 # Interrompere temporaneamente un thread usando TimeUnit.MILLISECONDS.sleep();
@@ -267,9 +267,9 @@ Esempio try-catch:
                
             }
 
-Quindi anche in questo caso se nel thread che sta "dormendo" viene attivato il flag del thread.interrupt() verra' catturata l'eccezione in modo da poter eseguire del codice per gestire la richiesta di interruzione
+Quindi anche in questo caso se nel thread che sta "dormendo" viene attivato il flag del thread.interrupt() verrà catturata l'eccezione in modo da poter eseguire del codice per gestire la richiesta di interruzione
 
-**Curiosita':** TimeUnit e' una classe che contiene altre unita' di misura come SECONDS o MINUTES quindi se voglio aspettare un secondo posso scrivere: TimeUnit.MINUTES.sleep(nminuti)
+**Curiosità:** TimeUnit e' una classe che contiene altre unita' di misura come SECONDS o MINUTES quindi se voglio aspettare un secondo posso scrivere: TimeUnit.MINUTES.sleep(nminuti)
 
 ### NB: per usare TimeUnit bisogna importare la seguente libreria **java.util.concurrent.TimeUnit**
 
@@ -279,9 +279,9 @@ Uno dei modi possibili per generare numeri casuali e' Math.random().
 
       long RandomTime = (long) ((long) NumeroDaCuiPartire + (Math.random() * NumeroMassimo));
 
-Dove **NumeroDaCuiPartire** rappresenta il minimo valore da cui partire a sorteggiare (puo' essere sia una variabile che un valore gia' definito)
+Dove **NumeroDaCuiPartire** rappresenta il minimo valore da cui partire a sorteggiare (può essere sia una variabile che un valore gia' definito)
 
-Mentre **NumeroDaCuiPartire** rappresenta il valore massimo che puo' uscire dal sorteggio (puo' essere sia una variabile che un valore gia' definito anche in questo caso)
+Mentre **NumeroDaCuiPartire** rappresenta il valore massimo che può uscire dal sorteggio (può essere sia una variabile che un valore già definito anche in questo caso)
 
 # Concetto di variabile statica
 
@@ -293,7 +293,7 @@ Per dichiarare una variabile statica in Java:
 
     (ModificatoreDiAccesso) static TipoVariabile NomeVariabile;
 
-Dove **ModificatoreDiAccesso** sarebbe la keyword che indica lo scope (esempio: public, private, protected), si puo' anche omettere
+Dove **ModificatoreDiAccesso** sarebbe la keyword che indica lo scope (esempio: public, private, protected), si può anche omettere
 
 **TipoVariabile** sarebbe il tipo (esempio: int, String ecc)
 
