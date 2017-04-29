@@ -57,6 +57,18 @@ Usando questo esempio la dichiarazione di un thread con questa classe sarebbe:
 
                   Thread NomeThread = new Thread(new ProvaPerGitHub("Ciao"));
 
+**Curiosità:** si può, al posto di scrivere **implements Runnable**, ereditare la classe **Thread** utilizzando la keyword `extends`
+
+## Esempio di classe ereditata da Thread
+
+    class ProvaPerGitHub extends Thread{
+           
+            public ProvaPerGitHub(String Messaggio)
+            {
+            }
+       }
+
+
 # Uso di thread.start()
 
 Una volta dichiarati i **Thread**, prima di poter vedere veramente una suddivisione del lavoro, bisogna **farli partire**.
@@ -89,6 +101,14 @@ Infatti all'interno della classe del thread (quella che implementa **Runnable**)
  Per fare in modo che all'invocazione di **start()** il thread faccia qualcosa basta inserire il codice all'interno di **run()**.
 
 Dal momento dell'avvio il thread sara' completamente indipendente dal thread principale (il programma all'avvio) e **smetterà di esistere** o **quando avrà finito ciò** che deve fare o in casi particolari di in cui verrà richiesta **l'interruzione**.
+
+**Curiosità:** l'esempio è valido anche per le classi che estendono **Thread** ma è comunque consigliabile utilizzare `implements Runnable` per alcuni vantaggi 
+
+ Ad esempio:
+
+ - se si estende **Thread** non si potrebbero più **ereditare** altre classi (Java non supporta **l'ereditarietà da classi multiple**) mentre con `implements Runnable`, essendo **un'interfaccia**, si potrebbe ereditare anche altre classi.
+
+**Per maggiori informazioni**: https://manikandanmv.wordpress.com/tag/extends-thread-vs-implements-runnable/
 
 # Uso di thread.join()
 
