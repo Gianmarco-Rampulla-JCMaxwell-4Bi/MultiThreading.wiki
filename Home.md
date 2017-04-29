@@ -20,13 +20,13 @@ Un **Thread** è una suddivisione di un programma in uno o più sottoparti in mo
 Un sistema in grado di eseguire Thread viene chiamato **sistema multi-threading**.
 
 Sono molto utili quando c'è la necessità di dover eseguire **più operazioni contemporaneamente**
-come ad esempio quando c'è la necessita' gestire l'interfaccia grafica di un programma mentre si esegue una ricerca di un valore dato in input.
+come ad esempio quando bisogna gestire l'interfaccia grafica di un programma mentre si esegue una ricerca di un valore dato in input.
 
 Senza l'ausilio dei thread **il thread principale**, che prima si occupava della finestra del programma, effettuerebbe la ricerca dell'input non rispondendo ad esempio al clic su un bottone dell'interfaccia in quanto già occupato.
 
 Quindi per ovviare al **problema** lo si **scompone** dando ad un thread la gestione dell'interfaccia e ad un altro l'incarico di effettuare la ricerca.
 
-Un po' come in un ristorante: con un solo cameriere (che in questo caso rappresenta solo il **programma senza thread**), molti clienti resterebbero molto tempo ad aspettare quindi si dà a più camerieri il compito di servire clienti diversi velocizzando il tempo richiesto per accontentarli tutti (mentre in questo ultimo esempio i camerieri rappresenterebbero un **programma con più thread**).
+Un po' come in un ristorante: con un solo cameriere (che in questo caso rappresenta solo il **programma senza thread**), molti clienti resterebbero molto tempo ad aspettare, quindi, si dà a più camerieri il compito di servire clienti diversi velocizzando il tempo richiesto per accontentarli tutti (mentre in questo ultimo esempio i camerieri rappresenterebbero un **programma con più thread**).
 
 
 # Creazione e dichiarazione di un Thread
@@ -35,7 +35,7 @@ In Java abbiamo appreso che per dichiarare un thread e quindi crearlo bisogna sc
 
             Thread NomeThread = new Thread(new ClasseCheImplementaRunnable(EventualiParametri));
 
-Dove **"ClasseCheImplementaRunnable"** e' una classe personalizzata che implementa **Runnable**.
+Dove **"ClasseCheImplementaRunnable"** è una classe personalizzata che implementa **Runnable**.
 
 Come ad esempio:
 
@@ -102,9 +102,9 @@ Infatti all'interno della classe del thread (quella che implementa **Runnable**)
 
  Per fare in modo che all'invocazione di **start()** il thread faccia qualcosa basta inserire il codice all'interno di **run()**.
 
-Dal momento dell'avvio il thread sara' completamente indipendente dal thread principale (il programma all'avvio) e **smetterà di esistere** o **quando avrà finito ciò** che deve fare o in casi particolari di in cui verrà richiesta **l'interruzione**.
+Dal momento dell'avvio il thread sarà completamente indipendente dal thread principale (il programma all'avvio) e **smetterà di esistere** o **quando avrà finito ciò** che deve fare o in casi particolari in cui verrà richiesta **l'interruzione**.
 
-**Curiosità:** l'esempio è valido anche per le classi che estendono **Thread** ma è comunque consigliabile utilizzare `implements Runnable` per alcuni vantaggi. 
+**Curiosità:** l'esempio è valido anche per le classi che estendono **Thread** ma è, comunque, consigliabile utilizzare `implements Runnable` per alcuni vantaggi. 
 
  Ad esempio:
 
@@ -121,7 +121,7 @@ Ma se volessimo aspettare che **un particolare thread** o magari **tutti i threa
 
 Ecco che ci viene in aiuto **thread.join()**.
 
-Questo metodo permette, infatti, di aspettare che un thread finisca per andare avanti con l'elaborazione del thread da cui invocato.
+Questo metodo permette, infatti, di aspettare che un thread finisca per andare avanti con l'elaborazione del thread da cui è invocato.
 
 ### Esempio senza **join()**:
 
@@ -187,7 +187,7 @@ Questo metodo permette, infatti, di aspettare che un thread finisca per andare a
 
           }
 
-Ultima cosa ma non meno importante riguarda il **try-catch** con cui e' necessario circondare **thread.join()**.
+Ultima cosa ma non meno importante riguarda il **try-catch** con cui è necessario circondare **thread.join()**.
 
 ### Esempio del try-catch da utilizzare con join():
 
@@ -228,7 +228,7 @@ Ultima cosa ma non meno importante riguarda il **try-catch** con cui e' necessar
 
           }
 
-L'eccezione **InterruptedException** viene lanciata quando il thread da cui viene invocato join() viene interrotto.
+L'eccezione **InterruptedException** viene lanciata quando il thread da cui viene invocato **join()** viene interrotto.
 
 # Uso di thread.interrupt()
 
@@ -264,7 +264,7 @@ Bensì attiva un **flag** (una variabile booleana) all'interno del thread in mod
                      //si esegue un controllo per cui si esegue il codice solo se il flag di interrupted() non è attivo
                                                                      
                      }//se il codice viene eseguito solo quando non e' interrotto, se lo diventa esce dal ciclo
-              }//uscito dal ciclo, se non è presente ulteriore codice uscirà dal run e si chiuderà il thread
+              }//uscito dal ciclo, se non è presente ulteriore codice uscirà dal run() e si chiuderà il thread
     
      
 # Interrompere temporaneamente un thread usando TimeUnit.MILLISECONDS.sleep();
@@ -290,7 +290,7 @@ E' simile a **thread.sleep()** trattato precedentemente e come quest'ultimo deve
 
 Quindi anche in questo caso se nel thread che sta **"dormendo"** viene attivato il flag del **thread.interrupt()** verrà catturata l'eccezione in modo da poter eseguire del codice per gestire **la richiesta di interruzione**.
 
-**Curiosità:** TimeUnit è una classe che contiene altre unità di misura come **SECONDS** o **MINUTES** quindi se voglio aspettare un secondo posso scrivere:        
+**Curiosità:** TimeUnit è una classe che contiene altre unità di misura come **SECONDS** o **MINUTES** quindi se voglio aspettare un minuto posso scrivere:        
 
           TimeUnit.MINUTES.sleep(nminuti) //nminuti può essere una variabile o, ovviamente, un valore già definito
 
@@ -298,7 +298,7 @@ Quindi anche in questo caso se nel thread che sta **"dormendo"** viene attivato 
 
 # Generazione numeri random
 
-Uno dei modi possibili per generare numeri casuali è **Math.random()**.
+Uno dei modi possibili per generare numeri casuali è utilizzare **Math.random()**.
 
       NumeroDaCuiPartire + (Math.random() * NumeroMassimo);
 
@@ -353,9 +353,9 @@ Per dichiarare una variabile statica in Java:
 
 Dove 
 
-- **ModificatoreDiAccesso** sarebbe la keyword che indica la visibilità della variabile(ad esempio: public, private, protected), si può anche omettere.
+- **ModificatoreDiAccesso** sarebbe la `keyword` che indica la visibilità della variabile(ad esempio: public, private, protected), si può anche omettere.
 
-- **TipoVariabile** sarebbe il tipo (esempio: int, String ecc).
+- **TipoVariabile** sarebbe il tipo di dato (esempio: int, String ecc).
 
 - **NomeVariabile** rappresenta il nome con cui poi richiamare la variabile.
 
@@ -487,3 +487,11 @@ Per ulteriori informazioni sul motivo per cui è consigliabile usare **@Override
       Punteggio: 5
       Main Thread completata! tempo di esecuzione: 2934ms
       BUILD SUCCESSFUL (total time: 3 seconds)
+
+# Bibliografia
+
+ - https://manikandanmv.wordpress.com/tag/extends-thread-vs-implements-runnable/,
+ - http://www.simplesoft.it/java/tips/numeri-casuali-in-java.html,
+ - http://www.html.it/pag/15102/variabili/,
+ - http://lancill.blogspot.it/2012/11/annotations-override.html,
+ - StackOverflow (Domande poste dagli utenti con relativa risposta).
