@@ -439,3 +439,49 @@ In semplici parole è come avere tanti ristoranti che servono la stessa pietanza
            }
 
 Per ulteriori informazioni sul motivo per cui è consigliabile usare **@Override** -> http://lancill.blogspot.it/2012/11/annotations-override.html
+
+# Esempio di esecuzione del codice in NetBeans
+## Foto 
+
+![Esempio di esecuzione su NetBeans](http://i67.tinypic.com/2vuja02.png)
+
+## Trascrizione Foto
+
+**In caso non riuscissi a vedere la foto qui trovi la sua trascrizione:**
+
+      run:
+      Main Thread iniziata...
+      <TOE> TOE: 10
+      <TAC> TAC: 10
+      <TIC> TIC: 10
+      <TOE> TOE: 9
+      <TAC> TAC: 9
+      <TIC> TIC: 9
+      <TOE> TOE: 8
+      <TAC> TAC: 8
+      <TOE> TOE: 7
+      <TIC> TIC: 8
+      <TAC> TAC: 7
+      <TOE> TOE: 6
+      <TIC> TIC: 7
+      <TOE> TOE: 5
+      <TAC> TAC: 6
+      <TIC> TIC: 6
+      <TOE> TOE: 4
+      <TAC> TAC: 5
+      <TOE> TOE: 3
+      <TIC> TIC: 5
+      <TAC> TAC: 4
+      <TOE> TOE: 2
+      <TIC> TIC: 4
+      <TAC> TAC: 3
+      <TOE> TOE: 1
+      <TIC> TIC: 3
+      <TAC> TAC: 2
+      <TAC> TAC: 1
+      <TIC> TIC: 2
+      <TIC> TIC: 1
+      Thread Terminati!
+      Punteggio: 5
+      Main Thread completata! tempo di esecuzione: 2934ms
+      BUILD SUCCESSFUL (total time: 3 seconds)
