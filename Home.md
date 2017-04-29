@@ -11,6 +11,8 @@ I concetti imparati dallo sviluppo del programma sono i seguenti:
  - Generazione numeri random,
  - Concetto di variabile statica,
  - Utilizzo della notazione @Override.
+
+Alla fine della pagina è inoltre presente un **Esempio di esecuzione** su **NetBeans**
  
 # Cosa è un Thread
 
