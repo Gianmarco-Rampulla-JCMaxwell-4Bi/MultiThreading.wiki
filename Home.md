@@ -12,7 +12,7 @@ I concetti imparati dallo sviluppo del programma sono i seguenti:
  - Concetto di variabile statica,
  - Utilizzo della notazione @Override.
 
-Alla fine della pagina è inoltre presente un **Esempio di esecuzione** su **NetBeans**
+Alla fine della pagina è inoltre presente un **esempio di esecuzione del programma** su **NetBeans**
  
 # Cosa è un Thread
 
