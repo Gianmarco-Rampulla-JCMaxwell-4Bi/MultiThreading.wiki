@@ -2,21 +2,21 @@
 
 I concetti imparati dallo sviluppo del programma sono i seguenti:
 
- - Cosa è un Thread,
- - Creazione e dichiarazione di un Thread,
- - Uso di thread.start(),
- - Uso di thread.join(),
- - Uso di thread.interrupt(),
- - Interrompere temporaneamente thread usando TimeUnit.MILLISECONDS.sleep(),
- - Generazione numeri random,
- - Concetto di variabile statica,
- - Utilizzo della notazione @Override.
+ - cosa è un Thread,
+ - creazione e dichiarazione di un Thread,
+ - uso di thread.start(),
+ - uso di thread.join(),
+ - uso di thread.interrupt(),
+ - interrompere temporaneamente thread usando TimeUnit.MILLISECONDS.sleep(),
+ - generazione numeri random,
+ - concetto di variabile statica,
+ - utilizzo della notazione @Override.
 
-Alla fine della pagina è inoltre presente un **esempio di esecuzione del programma** su **NetBeans**
+Alla fine della pagina è inoltre presente un **esempio di esecuzione del programma** su **NetBeans**.
  
 # Cosa è un Thread
 
-Un **Thread** è una suddivisione di un programma in uno o più sottoparti in modo da poter essere seguite in modo concorrente 
+Un **Thread** è una suddivisione di un programma in uno o più sottoparti in modo da poter essere seguite in modo concorrente.
 Un sistema in grado di eseguire Thread viene chiamato **sistema multi-threading**.
 
 Sono molto utili quando c'è la necessità di dover eseguire **più operazioni contemporaneamente**
@@ -35,14 +35,14 @@ In Java abbiamo appreso che per dichiarare un thread e quindi crearlo bisogna sc
 
             Thread NomeThread = new Thread(new ClasseCheImplementaRunnable(EventualiParametri));
 
-Dove **"ClasseCheImplementaRunnable"** e' una classe personalizzata che implementa **Runnable**
+Dove **"ClasseCheImplementaRunnable"** e' una classe personalizzata che implementa **Runnable**.
 
 Come ad esempio:
 
           class ProvaPerGitHub implements Runnable{
           }
 
-Gli **"EventualiParametri"** ovviamente dipendono dal costruttore della classe che implementa **Runnable**
+Gli **"EventualiParametri"** ovviamente dipendono dal costruttore della classe che implementa **Runnable**.
 
 In caso si costruisse una classe con questo tipo di costruttore:
 
@@ -53,13 +53,13 @@ In caso si costruisse una classe con questo tipo di costruttore:
            }
       }
 
-In questo caso la dichiarazione del thread dovrà contenere anche i parametri da passare al costruttore della classe che implementa **Runnable**
+In questo caso la dichiarazione del thread dovrà contenere anche i parametri da passare al costruttore della classe che implementa **Runnable**.
 
 Usando questo esempio la dichiarazione di un thread con questa classe sarebbe: 
 
                   Thread NomeThread = new Thread(new ProvaPerGitHub("Ciao"));
 
-**Curiosità:** si può, al posto di scrivere **implements Runnable**, ereditare la classe **Thread** utilizzando la keyword `extends`
+**Curiosità:** si può, al posto di scrivere **implements Runnable**, ereditare la classe **Thread** utilizzando la keyword `extends`.
 
 ## Esempio di classe ereditata da Thread
 
@@ -104,7 +104,7 @@ Infatti all'interno della classe del thread (quella che implementa **Runnable**)
 
 Dal momento dell'avvio il thread sara' completamente indipendente dal thread principale (il programma all'avvio) e **smetterà di esistere** o **quando avrà finito ciò** che deve fare o in casi particolari di in cui verrà richiesta **l'interruzione**.
 
-**Curiosità:** l'esempio è valido anche per le classi che estendono **Thread** ma è comunque consigliabile utilizzare `implements Runnable` per alcuni vantaggi 
+**Curiosità:** l'esempio è valido anche per le classi che estendono **Thread** ma è comunque consigliabile utilizzare `implements Runnable` per alcuni vantaggi. 
 
  Ad esempio:
 
@@ -119,7 +119,7 @@ Quindi se dopo la chiamata allo **start()** dei vari thread c'e' del codice verr
 
 Ma se volessimo aspettare che **un particolare thread** o magari **tutti i thread** finiscano prima di continuare con l'esecuzione del processo principale o di un thread in generale?
 
-Ecco che ci viene in aiuto **thread.join()**
+Ecco che ci viene in aiuto **thread.join()**.
 
 Questo metodo permette, infatti, di aspettare che un thread finisca per andare avanti con l'elaborazione del thread da cui invocato.
 
@@ -187,7 +187,7 @@ Questo metodo permette, infatti, di aspettare che un thread finisca per andare a
 
           }
 
-Ultima cosa ma non meno importante riguarda il **try-catch** con cui e' necessario circondare **thread.join()**
+Ultima cosa ma non meno importante riguarda il **try-catch** con cui e' necessario circondare **thread.join()**.
 
 ### Esempio del try-catch da utilizzare con join():
 
@@ -271,7 +271,7 @@ Bensì attiva un **flag** (una variabile booleana) all'interno del thread in mod
 
 **TimeUnit.MILLISECONDS.sleep()** permette di **fermare temporaneamente il thread** da cui è stato invocato.
 
-Come parametro richiede il numero, in questo caso, di millisecondi
+Come parametro richiede il numero, in questo caso, di millisecondi.
 
 ### Esempio utilizzo TimeUnit:
 
@@ -288,7 +288,7 @@ E' simile a **thread.sleep()** trattato precedentemente e come quest'ultimo deve
                
             }
 
-Quindi anche in questo caso se nel thread che sta **"dormendo"** viene attivato il flag del **thread.interrupt()** verrà catturata l'eccezione in modo da poter eseguire del codice per gestire **la richiesta di interruzione**
+Quindi anche in questo caso se nel thread che sta **"dormendo"** viene attivato il flag del **thread.interrupt()** verrà catturata l'eccezione in modo da poter eseguire del codice per gestire **la richiesta di interruzione**.
 
 **Curiosità:** TimeUnit è una classe che contiene altre unità di misura come **SECONDS** o **MINUTES** quindi se voglio aspettare un secondo posso scrivere:        
 
@@ -302,9 +302,9 @@ Uno dei modi possibili per generare numeri casuali è **Math.random()**.
 
       NumeroDaCuiPartire + (Math.random() * NumeroMassimo);
 
-Dove **NumeroDaCuiPartire** rappresenta il minimo valore da cui partire a sorteggiare (può essere sia una variabile che un valore gia' definito)
+Dove **NumeroDaCuiPartire** rappresenta il minimo valore da cui partire a sorteggiare (può essere sia una variabile che un valore già definito).
 
-Mentre **NumeroMassimo** rappresenta il valore massimo che può uscire dal sorteggio (può essere sia una variabile che un valore già definito anche in questo caso)
+Mentre **NumeroMassimo** rappresenta il valore massimo che può uscire dal sorteggio (può essere sia una variabile che un valore già definito anche in questo caso).
 
 ### Esempio con Math.Random():
 
@@ -336,8 +336,8 @@ Per usare questa classe bisogna importare **java.util.Random**.
 
 Dove:
  
-- **NumeroMassimo** è opzionale ed indica il numero massimo entro cui estrarre il numero 
-- **NumeroDaCuiPartire** è opzionale ed indica il numero minimo entro cui estrarre il numero 
+- **NumeroMassimo** è opzionale ed indica il numero massimo entro cui estrarre il numero. 
+- **NumeroDaCuiPartire** è opzionale ed indica il numero minimo entro cui estrarre il numero. 
    
 Curiosità: La classe Random contiene anche metodi per sorteggiare casualmente valori Boolean, Float e molti altri.
 
@@ -355,7 +355,7 @@ Dove
 
 - **ModificatoreDiAccesso** sarebbe la keyword che indica la visibilità della variabile(ad esempio: public, private, protected), si può anche omettere.
 
-- **TipoVariabile** sarebbe il tipo (esempio: int, String ecc)
+- **TipoVariabile** sarebbe il tipo (esempio: int, String ecc).
 
 - **NomeVariabile** rappresenta il nome con cui poi richiamare la variabile.
 
@@ -415,14 +415,14 @@ Se invece si accede dalla **stessa classe** in cui è stata dichiarata, si utili
 
 La notazione **@Override**, serve per **sovrascrivere** un metodo che è stato **ereditato da una classe o implementato da un interfaccia**.
 
-In questo modo, il metodo di cui è stato effettuato **l'override** è indipendente dal metodo della classe **padre** (da cui eredita)
+In questo modo, il metodo di cui è stato effettuato **l'override** è indipendente dal metodo della classe **padre** (da cui eredita).
 
 Se non scrivessimo **@Override** il compilatore non sovrascriverebbe il metodo ma effettuerebbe un **Overload** del metodo
 generando un errore.
 
-Per **Overload del metodo** si intende un metodo con lo **stesso nome** ma con una **firma differente**
+Per **Overload del metodo** si intende un metodo con lo **stesso nome** ma con una **firma differente**.
 
-In semplici parole è come avere tanti ristoranti che servono la stessa pietanza ma richiedono metodi di pagamento diversi 
+In semplici parole è come avere tanti ristoranti che servono la stessa pietanza ma richiedono metodi di pagamento diversi. 
 
 ### Esempio utilizzo @Override:
    
