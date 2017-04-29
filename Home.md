@@ -2,7 +2,7 @@
 
 I concetti imparati dallo sviluppo del programma sono i seguenti:
 
- - Cosa e' un Thread,
+ - Cosa è un Thread,
  - Creazione e dichiarazione di un Thread,
  - Uso di thread.start(),
  - Uso di thread.join(),
@@ -12,7 +12,7 @@ I concetti imparati dallo sviluppo del programma sono i seguenti:
  - Concetto di variabile statica,
  - Utilizzo della notazione @Override.
  
-# Cosa e' un Thread
+# Cosa è un Thread
 
 Un **Thread** è una suddivisione di un programma in uno o più sottoparti in modo da poter essere seguite in modo concorrente 
 Un sistema in grado di eseguire Thread viene chiamato **sistema multi-threading**.
@@ -20,16 +20,16 @@ Un sistema in grado di eseguire Thread viene chiamato **sistema multi-threading*
 Sono molto utili quando c'è la necessità di dover eseguire **più operazioni contemporaneamente**
 come ad esempio quando c'è la necessita' gestire l'interfaccia grafica di un programma mentre si esegue una ricerca di un valore dato in input.
 
-Infatti se non si utilizzassero i thread il thread principale, che prima si occupava della finestra del programma, effettuerebbe la ricerca dell'input non rispondendo ad esempio al clic su un bottone dell'interfaccia in quanto gia' occupato.
+Senza l'ausilio dei thread **il thread principale**, che prima si occupava della finestra del programma, effettuerebbe la ricerca dell'input non rispondendo ad esempio al clic su un bottone dell'interfaccia in quanto già occupato.
 
-Quindi per ovviare al problema lo si scompone dando ad un thread la gestione dell'interfaccia e ad un altro l'incarico di effettuare la ricerca.
+Quindi per ovviare al **problema** lo si **scompone** dando ad un thread la gestione dell'interfaccia e ad un altro l'incarico di effettuare la ricerca.
 
-Un po' come in un ristorante: con un solo cameriere (che in questo caso rappresenta solo il programma senza thread), molti clienti resterebbero molto tempo ad aspettare quindi si da a più camerieri il compito di servire clienti diversi velocizzando il tempo richiesto per accontentarli tutti (mentre in questo ultimo esempio i camerieri rappresenterebbero un programma con più thread).
+Un po' come in un ristorante: con un solo cameriere (che in questo caso rappresenta solo il **programma senza thread**), molti clienti resterebbero molto tempo ad aspettare quindi si da a più camerieri il compito di servire clienti diversi velocizzando il tempo richiesto per accontentarli tutti (mentre in questo ultimo esempio i camerieri rappresenterebbero un **programma con più thread**).
 
 
 # Creazione e dichiarazione di un Thread
 
-In java abbiamo appreso che per dichiarare un thread e quindi crearlo bisogna scrivere il seguente codice:
+In Java abbiamo appreso che per dichiarare un thread e quindi crearlo bisogna scrivere il seguente codice:
 
             Thread NomeThread = new Thread(new ClasseCheImplementaRunnable(EventualiParametri));
 
@@ -40,17 +40,16 @@ Come ad esempio:
           class ProvaPerGitHub implements Runnable{
           }
 
-Gli **"EventualiParametri"** ovviamente dipende dal costruttore della classe che implementa **Runnable**
+Gli **"EventualiParametri"** ovviamente dipendono dal costruttore della classe che implementa **Runnable**
 
 In caso si costruisse una classe con questo tipo di costruttore:
 
-          class ProvaPerGitHub implements Runnable{
-               
-              public ProvaPerGitHub(String Messaggio)
-              {
-              }
-
-          }
+      class ProvaPerGitHub implements Runnable{
+           
+           public ProvaPerGitHub(String Messaggio)
+           {
+           }
+      }
 
 In questo caso la dichiarazione del thread dovrà contenere anche i parametri da passare al costruttore della classe che implementa **Runnable**
 
@@ -64,13 +63,13 @@ Una volta dichiarati i **Thread**, prima di poter vedere veramente una suddivisi
 
 Per farlo, in Java, si utilizza il comando **Thread.start()**.
 
-Esempio usando il thread di prima:
+### Esempio usando il thread di prima:
 
       NomeThread.start() //faccio partire il rispettivo thread
 
-Questa procedura', pero', non fa altro che invocare il metodo **run()** all'interno della classe passata come parametro alla creazione del Thread, che deve per forza contenere un metodo con lo stesso nome all'interno della classe.
+Questa procedura, però, non fa altro che invocare il metodo **run()** all'interno della classe passata come parametro alla creazione del Thread, che deve per forza contenere un metodo con lo stesso nome all'interno della classe.
 
-Infatti nell'esempio bisogna aggiungerlo:
+Infatti all'interno della classe del thread (quella che implementa **Runnable**) bisogna aggiungere:
 
          class ProvaPerGitHub implements Runnable{
                
@@ -87,22 +86,22 @@ Infatti nell'esempio bisogna aggiungerlo:
 
           }
 
- Per fare in modo che all'invocazione di start() il thread faccia qualcosa basta inserire il codice all'interno di **run()**.
+ Per fare in modo che all'invocazione di **start()** il thread faccia qualcosa basta inserire il codice all'interno di **run()**.
 
-Dal momento dell'avvio il thread sara' completamente indipendente dal thread principale (il programma all'avvio) e **smetterà di esistere** o **quando avrà finito ciò** che deve fare o in casi particolari di **interruzione voluta**.
+Dal momento dell'avvio il thread sara' completamente indipendente dal thread principale (il programma all'avvio) e **smetterà di esistere** o **quando avrà finito ciò** che deve fare o in casi particolari di in cui verrà richiesta **l'interruzione**.
 
 # Uso di thread.join()
 
-Dal momento dall'avvio di un thread, il thread principale ovvero il programma continua la sua esecuzione.
-Quindi se dopo la chiamata allo start() dei vari thread c'e' del codice verrà eseguito.
+Dal momento dall'avvio di un thread, **il processo principale** ovvero il programma **continua la sua esecuzione**.
+Quindi se dopo la chiamata allo **start()** dei vari thread c'e' del codice verrà eseguito.
 
-Ma se volessimo aspettare che un particolare thread o magari tutti i thread finiscano prima di continuare con l'esecuzione del thread principale o di un thread in generale?
+Ma se volessimo aspettare che **un particolare thread** o magari **tutti i thread** finiscano prima di continuare con l'esecuzione del processo principale o di un thread in generale?
 
 Ecco che ci viene in aiuto **thread.join()**
 
 Questo metodo permette, infatti, di aspettare che un thread finisca per andare avanti con l'elaborazione del thread da cui invocato.
 
-Esempio senza join():
+### Esempio senza **join()**:
 
          public class ProvaPerGitHubMain
          {
@@ -134,7 +133,7 @@ Esempio senza join():
 
           }
 
-Esempio con join():
+### Esempio con **join()**:
 
          public class ProvaPerGitHubMain
          {
@@ -145,7 +144,7 @@ Esempio con join():
                  
                 Prova1.join(); //ferma l'esecuzione del programma e continua quando Prova1 ha finito o viene interrotto           
 
-                System.out.println("Fine di tutti i thread") //viene eseguito subito
+                System.out.println("Fine di tutti i thread") //viene eseguito dopo il join
 
            }  
          }
@@ -166,9 +165,9 @@ Esempio con join():
 
           }
 
-Ultima cosa ma non meno importante riguarda il try-catch con cui e' necessario circondare thread.join()
+Ultima cosa ma non meno importante riguarda il **try-catch** con cui e' necessario circondare **thread.join()**
 
-Esempio:
+### Esempio del try-catch da utilizzare con join():
 
         public class ProvaPerGitHubMain
          {
@@ -183,10 +182,10 @@ Esempio:
                 }
                 catch (InterruptedException ex) {
               System.out.println("Thread Interrotto!"); //se il thread da cui si e' invocata la procedura join viene interrotto 
-            viene scritto
+            viene segnalato
              }       
 
-                System.out.println("Fine di tutti i thread") //viene eseguito subito
+               
 
            }  
          }
@@ -211,16 +210,16 @@ L'eccezione InterruptedException viene invocata quando il thread da cui viene in
 
 # Uso di thread.interrupt()
 
-**thread.interrupt()**, invece, e' totalmente l'opposto di **join()**.
+**thread.interrupt()**, invece, è totalmente l'opposto di **join()**.
 
-Infatti,**se e' possibile** cerca di fermare prematuramente il thread da cui viene invocato.
+Infatti, **se è possibile** cerca di fermare prematuramente il thread da cui viene invocato.
 
-In verità non interrompe immediatamente il thread in quanto farlo non e' sicuro e porterebbe piu' svantaggi che vantaggi
+**In verità non interrompe immediatamente il thread in quanto farlo non è sicuro e porterebbe più svantaggi che vantaggi**.
 
-Bensì attiva un flag (una variabile booleana) all'interno del thread in modo da far capire che il thread dovrebbe essere interrotto.
-Quindi solo in casi possibili all'attivazione del flag il thread viene realmente interrotto. per fare in modo che l'interruzione sia possibile bisogna scrivere del codice in modo da controllare il flag e indirizzare il thread in una corretta interruzione.
+Bensì attiva un **flag** (una variabile booleana) all'interno del thread in modo da far capire che il **thread dovrebbe essere interrotto**.
+**Quindi solo in casi possibili all'attivazione del flag il thread viene realmente interrotto**. per fare in modo che l'interruzione sia possibile **bisogna scrivere del codice in modo da controllare il flag e indirizzare il thread in una corretta interruzione**.
 
-Esempi di codice per interrompere un thread:
+### Esempi di codice per interrompere un thread:
 
 - Metodi bloccanti:
 
@@ -240,25 +239,25 @@ Esempi di codice per interrompere un thread:
           @Override
                public void run() { //nel run() della classe del thread
                      while (!Thread.currentThread().isInterrupted()) { 
-                     //si esegue un controllo per cui si esegue il codice solo se il flag di interrupted() non e' attivo
+                     //si esegue un controllo per cui si esegue il codice solo se il flag di interrupted() non è attivo
                                                                      
                      }//se il codice viene eseguito solo quando non e' interrotto, se lo diventa esce dal ciclo
-              }//uscito dal ciclo, se non e' presente ulteriore codice uscirà dal run e si chiuderà il thread
+              }//uscito dal ciclo, se non è presente ulteriore codice uscirà dal run e si chiuderà il thread
     
      
 # Interrompere temporaneamente un thread usando TimeUnit.MILLISECONDS.sleep();
 
-**TimeUnit.MILLISECONDS.sleep()** permette di fermare temporaneamente il thread da cui e' stato invocato.
+**TimeUnit.MILLISECONDS.sleep()** permette di **fermare temporaneamente il thread** da cui è stato invocato.
 
 Come parametro richiede il numero, in questo caso, di millisecondi
 
-Esempio:
+### Esempio utilizzo TimeUnit:
 
            TimeUnit.MILLISECONDS.sleep(300) //ferma il thread corrente per 300 millisecondi
 
-E' simile a **thread.sleep()** trattato precedentemente e come quest'ultimo deve essere circondato da try-catch
+E' simile a **thread.sleep()** trattato precedentemente e come quest'ultimo deve essere circondato da **try-catch**
 
-Esempio try-catch:
+### Esempio try-catch con TimeUnit:
 
             try {
                 TimeUnit.MILLISECONDS.sleep(300); //aspetta tempo casuale
@@ -267,52 +266,150 @@ Esempio try-catch:
                
             }
 
-Quindi anche in questo caso se nel thread che sta "dormendo" viene attivato il flag del thread.interrupt() verrà catturata l'eccezione in modo da poter eseguire del codice per gestire la richiesta di interruzione
+Quindi anche in questo caso se nel thread che sta **"dormendo"** viene attivato il flag del **thread.interrupt()** verrà catturata l'eccezione in modo da poter eseguire del codice per gestire **la richiesta di interruzione**
 
-**Curiosità:** TimeUnit e' una classe che contiene altre unita' di misura come SECONDS o MINUTES quindi se voglio aspettare un secondo posso scrivere: TimeUnit.MINUTES.sleep(nminuti)
+**Curiosità:** TimeUnit è una classe che contiene altre unità di misura come **SECONDS** o **MINUTES** quindi se voglio aspettare un secondo posso scrivere:        
 
-### NB: per usare TimeUnit bisogna importare la seguente libreria **java.util.concurrent.TimeUnit**
+          TimeUnit.MINUTES.sleep(nminuti) //nminuti può essere una variabile o, ovviamente, un valore già definito
+
+**NB: per usare TimeUnit bisogna importare la seguente libreria:** `````java.util.concurrent.TimeUnit`````
 
 # Generazione numeri random
 
-Uno dei modi possibili per generare numeri casuali e' Math.random().
+Uno dei modi possibili per generare numeri casuali è **Math.random()**.
 
-      long RandomTime = (long) ((long) NumeroDaCuiPartire + (Math.random() * NumeroMassimo));
+      NumeroDaCuiPartire + (Math.random() * NumeroMassimo);
 
 Dove **NumeroDaCuiPartire** rappresenta il minimo valore da cui partire a sorteggiare (può essere sia una variabile che un valore gia' definito)
 
-Mentre **NumeroDaCuiPartire** rappresenta il valore massimo che può uscire dal sorteggio (può essere sia una variabile che un valore già definito anche in questo caso)
+Mentre **NumeroMassimo** rappresenta il valore massimo che può uscire dal sorteggio (può essere sia una variabile che un valore già definito anche in questo caso)
+
+### Esempio con Math.Random():
+
+          int Random = 10 + (Math.random() * 100); //sorteggia un numero casuale da 10 a 100
+
+Può essere anche usato in questi modi:
+
+ - Solo specificando il **NumeroMassimo**
+  
+         int Random = Math.random() * 100; //sorteggia un numero casuale da 0 a 100
+
+ - Usando solo **Math.random()**
+       
+         int Random = Math.random(); //sorteggia un numero casuale da 0 a 1
+
+**Curiosità:** è possibile generare numeri casuali anche attraverso la classe **Random**.
+
+Per usare questa classe bisogna importare **java.util.Random**.
+
+### Passaggi per usare la classe Random:
+
+ - Istanziare oggetto di Classe Random:
+   
+               Random C = new Random();
+
+ - usare la funzione nextInt() per generare un numero intero casuale:
+
+            int k = random.nextInt((NumeroMassimo))+NumeroDaCuiPartire;
+
+Dove:
+ 
+- **NumeroMassimo** è opzionale ed indica il numero massimo entro cui estrarre il numero 
+- **NumeroDaCuiPartire** è opzionale ed indica il numero minimo entro cui estrarre il numero 
+   
+Curiosità: La classe Random contiene anche metodi per sorteggiare casualmente valori Boolean, Float e molti altri.
 
 # Concetto di variabile statica
 
-Le variabili statiche, al contrario di quelle normali, vengono istanziate solo una volta quindi ne e' disponibile solo una istanza per tutta la classe in cui risiede.
+Le **variabili statiche**, al contrario di quelle normali, vengono **istanziate** solo una volta quindi ne è disponibile solo **una istanza** per tutta la classe in cui risiede.
 
-Vengono usate per scambiare informazioni tra i thread in quanto, essendo statica e quindi non avendo copie, tutti i thread possono accendere a questo tipo di variabile.
+Vengono usate per **scambiare informazioni tra i thread** in quanto, essendo statica e quindi non avendo copie, tutti i thread possono accendere a questo tipo di variabile.
 
 Per dichiarare una variabile statica in Java:
 
     (ModificatoreDiAccesso) static TipoVariabile NomeVariabile;
 
-Dove **ModificatoreDiAccesso** sarebbe la keyword che indica lo scope (esempio: public, private, protected), si può anche omettere
+Dove 
 
-**TipoVariabile** sarebbe il tipo (esempio: int, String ecc)
+- **ModificatoreDiAccesso** sarebbe la keyword che indica la visibilità della variabile(ad esempio: public, private, protected), si può anche omettere.
 
-**NomeVariabile** rappresenta il nome con cui poi richiamare la variabile.
+- **TipoVariabile** sarebbe il tipo (esempio: int, String ecc)
 
+- **NomeVariabile** rappresenta il nome con cui poi richiamare la variabile.
+
+Per accedere a queste variabili, se sono **static**, **public** e contenute in altre classi, si dovrà usare la notazione **"NomeClasse"."NomeVariabileStatica"** per accedere dall'esterno alla classe contenente la variabile **statica**
+
+### Esempio di accesso ad una variabile esterna statica:
+
+             public class ProvaPerGitHub
+             {
+                public static int ciao = 0; //dichiarazione variabile intera
+             }
+
+             class VoglioUnaVariabileStatic
+             {
+                 //se voglio accedere alla variabile "ciao" contenuta in "ProvaPerGitHub"
+                 //essendo all'esterno della classe in cui è stata dichiarata
+                 //devo scrivere:
+
+                 ProvaPerGitHub.ciao = 3; //assegnazione per dimostrare l'accesso alla variabile
+
+                 //NB: questa notazione funziona solo se la variabile è dichiarata come pubblica
+                 //altrimenti non funzionerebbe in quanto non sarebbe visibile all'esterno della classe in cui è stata dichiarata
+             }              
+
+Se invece si accede dalla **stessa classe** in cui è stata dichiarata, si utilizza come una variabile normale.
+
+### Esempio accesso variabile statica all'interno della stessa classe:
+    
+            public class ProvaPerGitHub
+             {
+                public static int ciao = 0; //dichiarazione variabile intera
+                
+                public static void Main(String[] args)
+                {
+                ciao = 3; //non c'è bisogno di scrivere di nuovo classe, essendo il metodo all'interno della classe con la variabile statica
+                } 
+             }
+
+            
+**NB: le variabile statiche non possono essere dichiarate nei metodi, ma solo all'interno di una classe e fuori da qualsiasi metodo**
+
+### Esempio dichiarazione variabile statica: 
+
+          public class ProvaPerGitHub
+             {
+                public static int ciao = 0; //dichiarazione corretta
+
+                 private void NonPuoi()
+                 {
+                     public static int ciao = 0; //dichiarazione incorretta
+                 }
+
+             }
+
+          
 # Utilizzo della notazione @Override
 
-La notazione @Override, serve per sovrascrivere un metodo che e' stato ereditato da una classe o implementato da un interfaccia.
+La notazione **@Override**, serve per **sovrascrivere** un metodo che è stato **ereditato da una classe o implementato da un interfaccia**.
 
-In questo modo, il metodo di cui è stato effettuato l'override è indipendente dal metodo della classe padre (da cui eredita)
+In questo modo, il metodo di cui è stato effettuato **l'override** è indipendente dal metodo della classe **padre** (da cui eredita)
 
-Esempio:
+Se non scrivessimo **@Override** il compilatore non sovrascriverebbe il metodo ma effettuerebbe un **Overload** del metodo
+generando un errore.
+
+Per **Overload del metodo** si intende un metodo con lo **stesso nome** ma con una **firma differente**
+
+In semplici parole è come avere tanti ristoranti che servono la stessa pietanza ma richiedono metodi di pagamento diversi 
+
+### Esempio utilizzo @Override:
    
           class ProvaPerGitHub implements Runnable //implementa un interfaccia, richiede l'implementazione di alcuni metodi 
           obbligatoriamente
            {
 
                   @Override //notazione override, indica al compilatore che deve sovrascrivere questo metodo implementato 
-                  dall'interfaccia Runnable
+                  dall'interfaccia Runnable, se non ci fosse il compilatore lancerebbe un eccezione in quanto deve essere per forza overridato
 
                     public void run() { //nel run() della classe del thread
                     
@@ -320,3 +417,5 @@ Esempio:
 
                     }
            }
+
+Per ulteriori informazioni sul motivo per cui è consigliabile usare **@Override** -> http://lancill.blogspot.it/2012/11/annotations-override.html
