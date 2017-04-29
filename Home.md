@@ -26,7 +26,7 @@ Senza l'ausilio dei thread **il thread principale**, che prima si occupava della
 
 Quindi per ovviare al **problema** lo si **scompone** dando ad un thread la gestione dell'interfaccia e ad un altro l'incarico di effettuare la ricerca.
 
-Un po' come in un ristorante: con un solo cameriere (che in questo caso rappresenta solo il **programma senza thread**), molti clienti resterebbero molto tempo ad aspettare quindi si da a più camerieri il compito di servire clienti diversi velocizzando il tempo richiesto per accontentarli tutti (mentre in questo ultimo esempio i camerieri rappresenterebbero un **programma con più thread**).
+Un po' come in un ristorante: con un solo cameriere (che in questo caso rappresenta solo il **programma senza thread**), molti clienti resterebbero molto tempo ad aspettare quindi si dà a più camerieri il compito di servire clienti diversi velocizzando il tempo richiesto per accontentarli tutti (mentre in questo ultimo esempio i camerieri rappresenterebbero un **programma con più thread**).
 
 
 # Creazione e dichiarazione di un Thread
@@ -228,7 +228,7 @@ Ultima cosa ma non meno importante riguarda il **try-catch** con cui e' necessar
 
           }
 
-L'eccezione InterruptedException viene invocata quando il thread da cui viene invocato join() viene interrotto.
+L'eccezione **InterruptedException** viene lanciata quando il thread da cui viene invocato join() viene interrotto.
 
 # Uso di thread.interrupt()
 
