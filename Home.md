@@ -10,9 +10,10 @@ I concetti imparati dallo sviluppo del programma sono i seguenti:
  - interrompere temporaneamente thread usando TimeUnit.MILLISECONDS.sleep(),
  - generazione numeri random,
  - concetto di variabile statica,
- - utilizzo della notazione @Override.
+ - utilizzo della notazione @Override,
+ - come accedere correttamente alle variabili utilizzando i Threads. 
 
-Alla fine della pagina è inoltre presente un **esempio di esecuzione del programma** su **NetBeans**.
+Alla fine della pagina è inoltre presente un **esempio di esecuzione del programma** su **NetBeans** oltre che un esempio di come **l'accesso corretto alle variabili possa influenzare** realmente **sul funzionamento del programma** eseguito sempre sullo stesso IDE.
  
 # Cosa è un Thread
 
@@ -488,10 +489,148 @@ Per ulteriori informazioni sul motivo per cui è consigliabile usare **@Override
       Main Thread completata! tempo di esecuzione: 2934ms
       BUILD SUCCESSFUL (total time: 3 seconds)
 
+
+# Come accedere correttamente alle variabili utilizzando i Threads 
+
+Anche se **le variabili statiche** sono un metodo efficace per scambiare dati tra **i threads**, molte volte capita che i due thread **eseguino lo stesso pezzo di codice contemporaneamente**.
+
+Eseguendo lo stesso pezzo di codice contemporaneamente **entrambi** possono **modificare le stesse variabili**, rischiando di **sovrascrivere dati già presenti** che potrebbero essere molto **importanti per la correttezza del programma**.
+
+Possiamo paragonare questa situazioni a **due professori** che correggono **un unico compito**, entrambi **sovrascrivono le correzioni** dell'altro **non ottenendo un risultato unico e giusto**.
+
+### Come risolvere? 
+
+Per risolvere bisogna fare in modo che i threads eseguino uno alla volta il pezzo di codice da eseguire.
+
+Per farlo bisogna inserire la parola chiave `````synchronized````` quando si dichiara una procedura all'interno della classe che viene definita, al momento della dichiarazione di un metodo synchronized, come classe Monitor.
+
+### Esempio dichiarazione di una procedura (o funzione) synchronized
+
+          public synchronized void Spiegazione()
+          {
+             //codice 
+          }
+
+Con la parola chiave `````synchronized````` solo **un thread alla volta può eseguire il codice all'interno della procedura e modificare le variabili interne alla classe**, evitando cosi che si verifichi l'esempio di prima.
+
+Il funzionamento dei metodi `````synchronized````` è simile a **quello di una coda**, ovvero **il primo thread che richiede l'accesso** esegue il codice, **gli altri thread aspettano il loro turno** fino a quando non viene **liberato l'accesso** ed eseguire a loro volta il codice.
+
+Come ho già detto la classe che contiene dei metodi `````synchronized````` è detta classe **Monitor**
+
+### Esempio di classe Monitor
+
+      class IoControlloIThread //normale dichiarazione di una classe
+      {
+          private synchronized void Ciao() //essendoci un metodo synchronized questa classe è un Monitor
+          {
+ 
+          }
+
+      }
+
+
+
+# Esempio del funzionamento del programma con e senza synchronized
+
+Qui il codice viene eseguito con **il metodo avente la keyword synchronized** e non ci sono conflitti tra i thread, infatti, il risultato è pertinente a quanto aspettato
+
+![CodiceGiusto](http://i64.tinypic.com/5fivib.png)
+
+Mentre qui è il codice **con il metodo senza la keyword synchronized**.
+Come possiamo vedere il punteggio viene aumentato anche se TOC non viene subito dopo TAC. Segno di un conflitto tra i thread
+
+
+![CodiceSbagliato](http://i68.tinypic.com/ion9qs.png)
+
+
+
+# Trascrizione dell'Esempio del funzionamento del programma con e senza synchronized
+
+Nel caso non si vedessero le foto ecco qui una trascrizione delle suddette:
+
+## Esempio del metodo con keyword synchronized
+
+     Main Thread iniziata...
+     <TIC> TIC:10
+     <TAC> TAC:10
+     <TOE> TOE:10 Punteggio +1
+     <TAC> TAC:9
+     <TIC> TIC:9
+     <TAC> TAC:8
+     <TOE> TOE:9 Punteggio +1
+     <TAC> TAC:7
+     <TIC> TIC:8
+     <TAC> TAC:6
+     <TOE> TOE:8 Punteggio +1
+     <TAC> TAC:5
+     <TIC> TIC:7
+     <TAC> TAC:4
+     <TOE> TOE:7 Punteggio +1
+     <TAC> TAC:3
+     <TIC> TIC:6
+     <TAC> TAC:2
+     <TOE> TOE:6 Punteggio +1
+     <TAC> TAC:1
+     <TIC> TIC:5
+     <TOE> TOE:5
+     <TIC> TIC:4
+     <TOE> TOE:4
+     <TIC> TIC:3
+     <TOE> TOE:3
+     <TIC> TIC:2
+     <TOE> TOE:2
+     <TIC> TIC:1
+     <TOE> TOE:1
+     Thread Terminati!
+     Punteggio: 5
+     Main Thread completata! tempo di esecuzione: 7030ms
+     BUILD SUCCESSFUL (total time: 7 seconds)
+
+
+## Esempio del metodo senza keyword synchronized
+
+       Main Thread iniziata...
+       <TAC> TAC:10
+       <TOE> TOE:10
+       <TIC> TIC:10
+       <TAC> TAC:9
+       <TIC> TIC:9
+       <TAC> TAC:8
+       <TOE> TOE:9 Punteggio +1
+       <TAC> TAC:7
+       <TOE> TOE:8 Punteggio +1
+       <TIC> TIC:8
+       <TAC> TAC:6
+       <TIC> TIC:7
+       <TOE> TOE:7 Punteggio +1
+       <TIC> TIC:6
+       <TAC> TAC:5
+       <TIC> TIC:5
+       <TOE> TOE:6
+       <TAC> TAC:4
+       <TIC> TIC:4
+       <TOE> TOE:5
+       <TAC> TAC:3
+       <TIC> TIC:3
+       <TAC> TAC:2
+       <TOE> TOE:4
+       <TIC> TIC:2
+       <TAC> TAC:1
+       <TOE> TOE:3 Punteggio +1
+       <TIC> TIC:1
+       <TOE> TOE:2
+       <TOE> TOE:1
+       Thread Terminati!
+       Punteggio: 4
+       Main Thread completata! tempo di esecuzione: 2809ms
+       BUILD SUCCESSFUL (total time: 2 seconds)
+
+
 # Bibliografia
 
  - https://manikandanmv.wordpress.com/tag/extends-thread-vs-implements-runnable/,
  - http://www.simplesoft.it/java/tips/numeri-casuali-in-java.html,
  - http://www.html.it/pag/15102/variabili/,
  - http://lancill.blogspot.it/2012/11/annotations-override.html,
+ - http://www.dsi.unifi.it/~bettini/corsi/JavaConcorrente.pdf,
  - StackOverflow (Domande poste dagli utenti con relativa risposta).
