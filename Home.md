@@ -532,9 +532,13 @@ Come ho già detto la classe che contiene dei metodi `````synchronized````` è d
 
 # Esempio del funzionamento del programma con e senza synchronized
 
+## Esempio del metodo con keyword synchronized
+
 Qui il codice viene eseguito con **il metodo avente la keyword synchronized** e non ci sono conflitti tra i thread, infatti, il risultato è pertinente a quanto aspettato
 
 ![CodiceGiusto](http://i64.tinypic.com/5fivib.png)
+
+## Esempio del metodo senza keyword synchronized
 
 Mentre qui è il codice **con il metodo senza la keyword synchronized**.
 Come possiamo vedere il punteggio viene aumentato anche se TOC non viene subito dopo TAC. Segno di un conflitto tra i thread
