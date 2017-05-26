@@ -11,9 +11,13 @@ I concetti imparati dallo sviluppo del programma sono i seguenti:
 # Il problema dei filosofi a cena 
 
 Il problema dei filosofi a cena è un ottimo esempio per imparare la sincronizzazione tra i threads. 
+
 Ideato nel 1965 da Edsger Dijkstra, informatico olandese, il problema consiste in 5 filosofi riuniti a tavola con 5 piatti di spaghetti e 5 forchette, una a testa.
+
 I filosofi, come da definizione, pensano e a volte mangiano ma per prendere il cibo hanno bisogno di due forchette ciascuno, quindi, non possono mai servirsi tutti contemporaneamente perchè le forchette in totale sono solo 5.
+
 Una volta prese le forchette i filosofi mangiano per un po' per poi ritornare a pensare.
+
 Ovviamente è necessario che tutti i commensali gradiscano la cena.
 
 ## Perchè è importante per lo studio dei threads?
