@@ -2,7 +2,7 @@
 
 I concetti imparati dallo sviluppo del programma sono i seguenti:
 
-- il problema dei filosofi a cena e il motivo per cui è un ottimo esempio per lo studio dei threads,
+- il problema dei filosofi a cena,
 - uso delle enumerazioni in Java,
 - uso di wait(),
 - uso di notify(),
@@ -14,7 +14,7 @@ Il problema dei filosofi a cena è un ottimo esempio per imparare la sincronizza
 Ideato nel 1965 da Edsger Dijkstra, informatico olandese, il problema consiste in 5 filosofi riuniti a tavola con 5 piatti di spaghetti e 5 forchette, una a testa.
 I filosofi, come da definizione, pensano e a volte mangiano ma per mangiare hanno bisogno di due forchette ciascuno, quindi non possono mai servirsi tutti contemporaneamente.
 Una volta prese le forchette i filosofi mangiano per un po' per poi ritornare a pensare.
-Ovviamente è necessario che tutti i commensali mangino.
+Ovviamente è necessario che tutti i commensali gradiscano la cena.
 
 ## Perchè è importante per lo studio dei threads?
 
