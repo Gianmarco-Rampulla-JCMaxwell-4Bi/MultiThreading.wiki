@@ -4,9 +4,9 @@ I concetti imparati dallo sviluppo del programma sono i seguenti:
 
 - il problema dei filosofi a cena,
 - uso delle enumerazioni in Java,
-- uso di wait(),
-- uso di notify(),
-- uso di notifyAll().
+- uso di `wait()`,
+- uso di `notify()`,
+- uso di `notifyAll()`.
 
 # Il problema dei filosofi a cena 
 
@@ -14,22 +14,42 @@ Il **problema dei filosofi a cena** è un ottimo esempio per imparare la sincron
 
 Ideato nel **1965** da **Edsger Dijkstra**, informatico olandese, il problema consiste in **5 filosofi** riuniti a tavola con **5 piatti di spaghetti** e **5 forchette**, una a testa.
 
-I filosofi, come da definizione, pensano e a volte mangiano ma per prendere il cibo hanno bisogno di due forchette ciascuno, quindi, **non possono mai servirsi** tutti **contemporaneamente** perchè le forchette in totale sono solo 5.
+I filosofi, come da definizione, **pensano e a volte mangiano** ma per prendere il cibo hanno **bisogno di due forchette ciascuno**, quindi, **non possono mai servirsi** tutti **contemporaneamente** perchè le forchette in totale sono solo **5**.
 
-Una volta prese le forchette i filosofi mangiano per un po' per poi ritornare a pensare.
+Una volta prese **le forchette** i filosofi **mangiano per un po'** per poi **ritornare a pensare**.
 
-Ovviamente è necessario che tutti i commensali gradiscano la cena.
+Ovviamente **è necessario** che tutti i commensali **gradiscano la cena**.
+
+<p align="center">
+<img src="https://upload.wikimedia.org/wikipedia/it/8/8b/Filosofi_e_forchette.png"/>
+</p>
 
 ## Perchè è importante per lo studio dei threads?
 
-E' importante perchè permette di capire come distribuire equamente delle risorse limitate permettendo una collaborazione tra i competitori delle risorse stesse in modo che nessuno rimanga in una fase di stallo (deadlock) e che tutti riescano a servirsi evitando l'impossibilità di usufruire della risorsa stessa (starvation)
+E' importante perchè permette di capire come **distribuire equamente delle risorse limitate** permettendo una **collaborazione tra i competitori delle risorse** stesse **in modo che nessuno rimanga in una fase di stallo** (deadlock) e che tutti **riescano a servirsi** evitando **l'impossibilità di usufruire della risorsa stessa** (starvation)
+
+## Deadlock
+Fase in cui due o più thread si bloccano a vicenda, perchè vogliono delle risorse che appartengono al thread opposto.
+<br>
+<p align="center">
+<img style="margin: 0 auto;" src="https://avaldes.com/wp-content/uploads/2013/03/thread_deadlock_scenario.png"/>
+</p>
+
+
+
+
+## Starvation
+Fase in cui un thread non riesce ad accedere ad una risorsa in quanto sempre utilizzata
+
+<img align="center" src="https://2.bp.blogspot.com/-7HcSMSC7ij4/WHya0oQ0ZfI/AAAAAAAAXfQ/BtmWs47fgrYuKv3OQvwURfuFhgMfaBDNACLcB/s1600/slide_17.jpg" />
+
 
 
 # Uso delle enumerazioni in Java
 
-La enumerazione in Java è un particolare tipo di variabile che può avere solo un limitato range di valori stabiliti al momento della sua creazione.
+La **enumerazione** in Java è un particolare **tipo di variabile** che può avere solo **un limitato range** di valori stabiliti al momento della sua creazione.
 
-## Esempio di un'oggetto enum
+### Esempio di un'oggetto enum
 
            public enum Prova{ //anche in questo caso si possono usare gli identificatori di accesso
                //serie di valori che la variabile può assumere
@@ -50,14 +70,32 @@ La enumerazione in Java è un particolare tipo di variabile che può avere solo 
               //per accedere ad un valore della enum bisogna usare questa sintassi: NomeEnumerazione.Valore
           }
 
-## Confrontare il valore di un enum
+## Perchè usarle e come confrontare i valori di un enum
 
-Le enumerazioni sono molto utili quando bisogna creare dei programmi che utilizzano valori costanti.
-Permettono, infatti, di avere dei valori fissi e di poter confrontare il loro valore in modo molto semplice.
+Le **enumerazioni** sono molto utili quando bisogna **creare dei programmi** che utilizzano **valori costanti**.
 
-Un modo molto efficace per confrontare il valore di una variabile enum consiste nell'utilizzo dello switch-case:
+Pensiamo, ad esempio, ad un programma che **svolge la funzione di Calendario**: essendo i giorni **sempre costanti** al posto di dichiararli come **semplici variabili** stringa possiamo **dichiararli come enumerazione** in modo da rendere più **leggibile il codice ed evitare errori**.
 
-## Esempio di switch-case per il controllo di una variabile enum
+### Esempio
+
+                   enum Calendario{
+                   LUNEDI,
+                   MARTEDI;
+                   //gli altri valori.. 
+                   }
+                     
+                   public static void main(String[] args)
+                   {
+                       Calendario Giorno;
+                       Giorno = Giorno.LUNEDI; //posso mettere solo un valore predefinito...
+                   }
+
+
+Permettono, inoltre, di **confrontare il loro valore** in modo **molto semplice**.
+
+Un modo **molto efficace** per confrontare il valore di una **variabile enum** consiste nell'utilizzo dello **switch-case**:
+
+### Esempio di switch-case per il controllo di una variabile enum
 
              switch (STAfacendo){ //nelle parentesi tonde si mette la variabile enum da confrontare
 
@@ -107,13 +145,39 @@ Un modo molto efficace per confrontare il valore di una variabile enum consiste 
 
             }
 
-Si possono comunque usare anche dei metodi di comparazione differenti come equals() e la comparazione logica == anche se risultano meno eleganti.
+Si possono comunque usare anche dei **metodi di comparazione differenti** come **equals()** e **la comparazione logica ==** anche se risultano **meno eleganti**.
+
+### Esempio di equals() e comparazione logica
+
+                   enum Calendario{
+                   LUNEDI,
+                   MARTEDI;
+                   //gli altri valori.. 
+                   }
+                     
+                   public static void main(String[] args)
+                   {
+                       Calendario Giorno;
+                       Giorno = Giorno.LUNEDI; //posso mettere solo un valore predefinito...
+                       
+                      //esempio confronto con ==
+                      if(Giorno == Giorno.LUNEDI)
+                      {
+
+                      }
+
+                      //esempio confronto con equals
+                      if(Giorno.equals(Giorno.LUNEDI))
+                      {
+                     
+                      }
+                   }               
 
 ## Enumerazioni avanzate con costruttori e metodi
 
-Le enumerazione in Java, al contrario di altri linguaggi, possono contenere anche metodi e costruttori:
+Le **enumerazioni** in Java, al contrario di altri linguaggi, possono **contenere anche metodi e costruttori**:
 
-Come, ad esempio, nel codice di Filosofi a Cena:
+Come, ad esempio, nel **codice di Filosofi a Cena**:
 
            public enum Azione { // variabile enum Azione
          
@@ -139,9 +203,11 @@ Come, ad esempio, nel codice di Filosofi a Cena:
    
 # Uso di wait()
 
-Riprendendo il concetto dei monitor già visto nel progetto TicTacToe, wait() è un comando utile per far rilasciare da un thread il lock di un metodo synchronized e tenerlo in sospeso.
+Riprendendo il concetto dei **monitor** già visto nel **progetto TicTacToe**, `wait()` **è un comando** utile per far rilasciare **da un thread il lock (ovvero il "possesso")** di un metodo **synchronized e tenerlo in sospeso**.
 
-Immaginando che i thread accedano ad un metodo synchronized come se fossero in fila, il thread che sta utilizzando il metodo con wait() libera il posto ad un altro thread restando in attesa fino a quando un altro thread non gli darà il via libera attraverso notify() o notifyAll che vedremo successivamente.
+Immaginando che **i thread accedano** ad un **metodo synchronized come se fossero in fila**, **il thread** che sta utilizzando il metodo all'esecuzione di `wait()` **libera il posto ad un altro thread** mettendosi **in attesa** fino a quando non ritornerà in fila per il metodo attraverso `notify()` o `notifyAll()` che vedremo successivamente.
+
+Per fare **un'ulteriore paragone** supponiamo che un **dottore stia visitando un paziente**, però c'è **un urgenza e non può più visitarlo**, la cosa più logica da fare sarebbe farlo aspettare per poi continuare la visita dopo, allo stesso modo durante il metodo può esserci un istruzione `wait()` che mette **in attesa il thread** che **ha il lock** per farne **entrare un altro**.
 
 ## Esempio di utilizzo di wait()
 
@@ -155,17 +221,19 @@ Immaginando che i thread accedano ad un metodo synchronized come se fossero in f
                 
           } 
 
-N.B. il metodo wait() va sempre usato in un contesto synchronized in quanto, riguardando i thread, può essere molto rischioso eseguire il comando al di fuori di un contesto di questo tipo. 
+N.B. il **metodo** `wait()` va sempre usato **in un contesto** `synchronized` in quanto, riguardando **i thread**, può essere **molto rischioso** eseguire **il comando** al di **fuori di un contesto di questo tipo**. 
 
-Senza la keyword synchronized, infatti, il thread non competerebbe per nessuna risorsa e, quindi, non avrebbe senso attendere perchè non è in coda per nessuna risorsa.
+Senza **la keyword synchronized**, infatti, il thread **non competerebbe** per nessuna risorsa e, quindi, non avrebbe **senso attendere** perchè **non sarebbe** in coda **per nessuna risorsa**.
 
-Java segnala questa mancanza con l'eccezione: java.lang.IllegalMonitorStateException
+Java segnala questa mancanza con l'eccezione: `java.lang.IllegalMonitorStateException`
 
 # Uso di notify()
 
-il comando notify(), invece, notifica un thread che ha invocato wait() che può rientrare in lista di attesa per una risorsa.
+**il comando** `notify()`, invece, avverte **un thread in sospeso** che **può rientrare** di nuovo **a competere per una risorsa**.
 
-La scelta del thread da risvegliare, in questo caso, è totalmente arbitraria e dipende dalla discrezione dell'implementazione.
+Riprendendo **l'esempio di prima**, in questo caso,è come se il dottore **richiamasse i suoi pazienti** per far si che si **mettano in coda e continuino la visita**, a discrezione del dottore che li ha **messi in attesa**.
+
+La scelta del **thread da risvegliare**, in questo caso, **è totalmente arbitraria** e dipende dalla **discrezione dell'implementazione**.
 
 ## Esempio di utilizzo di notify()
 
@@ -176,11 +244,11 @@ La scelta del thread da risvegliare, in questo caso, è totalmente arbitraria e 
  
       }   
 
-N.B. anche in questo caso notify() si utilizza solo in un contesto synchronized per gli stessi motivi di prima.
+N.B. anche in questo caso `notify()` si utilizza **solo in un contesto synchronized** per gli stessi motivi di prima.
 
 # Uso di notifyAll()
 
-il comando notifyAll() ha la stessa funzione di notify() ma risveglia tutti i thread in attesa.
+il comando `notifyAll()` ha **la stessa funzione** di `notify()` ma **risveglia** tutti **i thread in attesa** che dovranno **mettersi di nuovo in coda e competere per la risorsa richiesta**.
 
 ## Esempio di utilizzo di notifyAll()
 
@@ -199,4 +267,4 @@ il comando notifyAll() ha la stessa funzione di notify() ma risveglia tutti i th
         
              }
 
-N.B. vale anche in questo caso l'utilizzo solo in un contesto synchronized.
+N.B. vale anche in questo caso **l'utilizzo solo in un contesto synchronized**.
