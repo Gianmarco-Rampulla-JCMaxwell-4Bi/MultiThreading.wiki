@@ -161,16 +161,16 @@ Si possono comunque usare anche dei **metodi di comparazione differenti** come *
                    public static void main(String[] args)
                    {
                        Calendario Giorno;
-                       Giorno = Giorno.LUNEDI; //posso mettere solo un valore predefinito...
+                       Giorno = Calendario.LUNEDI; //posso mettere solo un valore predefinito...
                        
                       //esempio confronto con ==
-                      if(Giorno == Giorno.LUNEDI)
+                      if(Giorno == Calendario.LUNEDI)
                       {
 
                       }
 
                       //esempio confronto con equals
-                      if(Giorno.equals(Giorno.LUNEDI))
+                      if(Giorno.equals(Calendario.LUNEDI))
                       {
                      
                       }
