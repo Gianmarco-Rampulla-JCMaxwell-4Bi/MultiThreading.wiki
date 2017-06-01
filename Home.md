@@ -14,6 +14,9 @@ I concetti imparati dallo sviluppo del programma sono i seguenti:
  - come accedere correttamente alle variabili utilizzando i Threads. 
 
 Alla fine della pagina è inoltre presente un **esempio di esecuzione del programma** su **NetBeans** oltre che un esempio di come **l'accesso corretto alle variabili possa influenzare** realmente **sul funzionamento del programma** eseguito sempre sullo stesso IDE.
+
+## Stai cercando i concetti imparati dal progetto Filosofi a cena? clicca qui sotto! :
+https://github.com/Gianmarco-Rampulla-JCMaxwell-4Bi/MultiThreading/wiki/Progetto-Filosofi-a-cena
  
 # Cosa è un Thread
 
