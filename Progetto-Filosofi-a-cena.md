@@ -8,7 +8,7 @@ I concetti imparati dallo sviluppo del programma sono i seguenti:
 - uso di `notify()`,
 - uso di `notifyAll()`.
 
-### Stai cercando i concetti imparati dal progetto TicTacToe? clicca qui sotto! : 
+## Stai cercando i concetti imparati dal progetto TicTacToe? clicca qui sotto! : 
 https://github.com/Gianmarco-Rampulla-JCMaxwell-4Bi/MultiThreading/wiki
 
 # Il problema dei filosofi a cena 
