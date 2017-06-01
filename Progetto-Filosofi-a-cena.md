@@ -8,6 +8,9 @@ I concetti imparati dallo sviluppo del programma sono i seguenti:
 - uso di `notify()`,
 - uso di `notifyAll()`.
 
+### Stai cercando i concetti imparati dal progetto TicTacToe? clicca qui sotto! : 
+https://github.com/Gianmarco-Rampulla-JCMaxwell-4Bi/MultiThreading/wiki
+
 # Il problema dei filosofi a cena 
 
 Il **problema dei filosofi a cena** è un ottimo esempio per imparare la sincronizzazione tra i **threads**. 
@@ -29,7 +32,7 @@ Ovviamente **è necessario** che tutti i commensali **gradiscano la cena**.
 E' importante perchè permette di capire come **distribuire equamente delle risorse limitate** permettendo una **collaborazione tra i competitori delle risorse** stesse **in modo che nessuno rimanga in una fase di stallo** (deadlock) e che tutti **riescano a servirsi** evitando **l'impossibilità di usufruire della risorsa stessa** (starvation)
 
 ## Deadlock
-Fase in cui due o più thread si bloccano a vicenda, perchè vogliono delle risorse che appartengono al thread opposto.
+Fase in cui **due o più thread** si **bloccano a vicenda**, perchè vogliono delle **risorse** che **appartengono al thread opposto**.
 <br>
 <p align="center">
 <img style="margin: 0 auto;" src="https://avaldes.com/wp-content/uploads/2013/03/thread_deadlock_scenario.png"/>
@@ -39,7 +42,7 @@ Fase in cui due o più thread si bloccano a vicenda, perchè vogliono delle riso
 
 
 ## Starvation
-Fase in cui un thread non riesce ad accedere ad una risorsa in quanto sempre utilizzata
+Fase in cui **un thread** non riesce **ad accedere ad una risorsa** in quanto **sempre utilizzata**
 
 <img align="center" src="https://2.bp.blogspot.com/-7HcSMSC7ij4/WHya0oQ0ZfI/AAAAAAAAXfQ/BtmWs47fgrYuKv3OQvwURfuFhgMfaBDNACLcB/s1600/slide_17.jpg" />
 
